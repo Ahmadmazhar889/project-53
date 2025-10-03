@@ -1,0 +1,55 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methods, switches, and loops</title>
+</head>
+
+<body>
+    <h1>Random set of numbers</h1>
+    <p id="numbers"></p>
+    <h1>Current date</h1>
+    <p id="date"></p>
+    <h1>Rounded random number</h1>
+    <p id="rounded-number"></p>
+    <script>
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateRandomNumbers(count, min, max) {
+            let numbers = [];
+            for (let i = 0; i < count; i++) {
+                numbers.push(getRandomInt(min, max));
+            }
+            return numbers;
+        }
+
+        function displayNumbers(numbers) {
+            document.getElementById('numbers').innerText = numbers.join(', ');
+        }
+
+        const randomNumbers = generateRandomNumbers(10, 1, 100);
+        displayNumbers(randomNumbers);
+
+        function displayCurrentDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').innerText = now.toLocaleDateString(undefined, options);
+        }
+        displayCurrentDate();
+
+        function displayRoundedRandomNumber() {
+            const randomNum = Math.random() * 100;
+            const roundedNum = Math.round(randomNum);
+            document.getElementById('rounded-number').innerText = roundedNum;
+        }
+        displayRoundedRandomNumber();
+
+    </script>
+
+</body>
+</html>
